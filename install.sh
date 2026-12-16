@@ -115,7 +115,7 @@ cat <<'EOF'
 
 kanjoos is installed. Restart your agent, then try: "kanjoos audit".
 
-Claude apps (claude.ai, Desktop): upload kanjoos.skill from the GitHub release
+Claude apps (claude.ai, Desktop): upload kanjoos.zip from the GitHub release
 in Customize > Skills. Any chat app: paste adapters/chat-instructions.txt
 into your custom instructions.
 EOF
