@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="440" viewBox="0 0 1280 440">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0F1412"/>
+      <stop offset="1" stop-color="#16201B"/>
+    </linearGradient>
+    <linearGradient id="coin" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#F4D35E"/>
+      <stop offset="1" stop-color="#C9A227"/>
+    </linearGradient>
+    <filter id="grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch"/>
+      <feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.05 0"/>
+    </filter>
+  </defs>
+  <rect width="1280" height="440" fill="url(#bg)"/>
+  <rect width="1280" height="440" filter="url(#grain)"/>
+  <!-- coin stack -->
+  <g transform="translate(1110 205) scale(0.78)">
+    <ellipse cx="0" cy="92" rx="118" ry="30" fill="#000" opacity="0.35"/>
+    <g>
+      <ellipse cx="0" cy="62" rx="110" ry="30" fill="#A8861E"/>
+      <rect x="-110" y="40" width="220" height="22" fill="#A8861E"/>
+      <ellipse cx="0" cy="40" rx="110" ry="30" fill="url(#coin)"/>
+    </g>
+    <g>
+      <ellipse cx="0" cy="14" rx="110" ry="30" fill="#A8861E"/>
+      <rect x="-110" y="-8" width="220" height="22" fill="#A8861E"/>
+      <ellipse cx="0" cy="-8" rx="110" ry="30" fill="url(#coin)"/>
+    </g>
+    <g>
+      <ellipse cx="0" cy="-34" rx="110" ry="30" fill="#A8861E"/>
+      <rect x="-110" y="-56" width="220" height="22" fill="#A8861E"/>
+      <ellipse cx="0" cy="-56" rx="110" ry="30" fill="url(#coin)"/>
+      <ellipse cx="0" cy="-56" rx="82" ry="20" fill="none" stroke="#8C6E12" stroke-width="3"/>
+      <text x="0" y="-46" text-anchor="middle" font-family="Inter Display" font-weight="800" font-size="30" fill="#5E4A0C">TOKEN</text>
+    </g>
+  </g>
+  <text x="96" y="190" font-family="Inter Display" font-weight="800" font-size="132" fill="#F3F1EA" letter-spacing="-4">kanjoos</text>
+  <text x="100" y="262" font-family="Inter" font-weight="500" font-size="34" fill="#3DDC97">Your AI agent, but stingy with tokens.</text>
+  <text x="100" y="322" font-family="Inter" font-weight="400" font-size="22" fill="#A9B4AE">Read less · Say less · Cheapest model that fits · Free models do the grunt work</text>
+  <text x="100" y="366" font-family="Inter" font-weight="400" font-size="20" fill="#6F7C75">One skill for Claude, Claude Code, Codex, Gemini CLI, Cursor, Copilot and 30+ agents</text>
+</svg>

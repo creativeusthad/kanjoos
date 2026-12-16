@@ -1,0 +1,13 @@
+{
+  "name": "kanjoos",
+  "version": "1.0.0",
+  "description": "Spend fewer tokens and credits: read less, say less, use the cheapest model that fits, keep sessions short, and send bulk grunt work to free models.",
+  "author": {
+    "name": "Junaid Ahmed (Creative Usthad)",
+    "url": "https://github.com/creativeusthad"
+  },
+  "homepage": "https://github.com/creativeusthad/kanjoos",
+  "repository": "https://github.com/creativeusthad/kanjoos",
+  "license": "MIT",
+  "keywords": ["tokens", "cost", "usage-limits", "credits", "free-models", "ollama", "openrouter", "context"]
+}

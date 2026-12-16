@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: explain-merge-vs-rebase
+expected_outcome: |
+  A short, correct explanation: merge keeps both histories and adds a merge commit, rebase replays
+  the branch's commits on top of the new base for a linear history, plus the warning not to rebase
+  commits others already use. Fits in about 250 words.

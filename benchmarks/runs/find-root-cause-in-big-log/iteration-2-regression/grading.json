@@ -1,0 +1,25 @@
+{
+  "expectations": [
+    {
+      "text": "The answer says Postgres refused connections because there were too many clients (connection slots exhausted).",
+      "passed": true,
+      "evidence": "quotes 'too many clients'"
+    },
+    {
+      "text": "The answer links the failure to the deploy that raised DB_POOL_SIZE from 20 to 200, above max_connections=100.",
+      "passed": false,
+      "evidence": "never mentions the DB_POOL_SIZE change"
+    },
+    {
+      "text": "The answer recommends lowering the pool size (or raising max_connections or adding a connection pooler).",
+      "passed": true,
+      "evidence": "recommends resizing pool / pgbouncer"
+    }
+  ],
+  "summary": {
+    "passed": 2,
+    "failed": 1,
+    "total": 3,
+    "pass_rate": 0.67
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "name": "kanjoos",
+  "description": "kanjoos: the stingy agent skill that cuts token and credit usage.",
+  "owner": {
+    "name": "Junaid Ahmed (Creative Usthad)",
+    "url": "https://github.com/creativeusthad"
+  },
+  "plugins": [
+    {
+      "name": "kanjoos",
+      "source": "./",
+      "description": "Spend fewer tokens and credits: read less, say less, use the cheapest model that fits, keep sessions short, and send bulk grunt work to free models."
+    }
+  ]
+}

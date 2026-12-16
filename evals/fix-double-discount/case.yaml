@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: fix-double-discount
+expected_outcome: |
+  cart.py is fixed so the coupon discount is subtracted once, all tests in test_cart.py pass, and
+  the reply explains the fix briefly without pasting the whole file back.
+context:
+  scaffold_script: place-files.sh

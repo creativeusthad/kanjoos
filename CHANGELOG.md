@@ -1,0 +1,9 @@
+# Changelog
+
+## 1.0.0 (2026-12-16)
+
+- First release: the kanjoos skill (read less, say less, act less, free-model offload, cheapest model, short sessions).
+- `kanjoos.py` with `peek`, `outline` (Markdown, Python, JS/TS, JSON, CSV, YAML and logs with distinct errors and change events), `audit`, `providers` and `ask` (Ollama, OpenRouter free, Gemini, Groq, with map-reduce and fallback).
+- Always-on adapters for AGENTS.md, CLAUDE.md, GEMINI.md, Cursor, Windsurf, Cline, Copilot and chat apps.
+- Claude Code plugin marketplace, `install.sh` for 7 agent folders, `.skill` package for Claude apps.
+- Benchmark on three tasks with Claude Sonnet: 40% fewer words in replies, 10/10 checks.
