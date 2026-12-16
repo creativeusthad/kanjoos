@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/banner.png" alt="kanjoos: your AI agent, but stingy with tokens" width="100%">
+  <img src="https://raw.githubusercontent.com/creativeusthad/kanjoos/main/assets/banner.png" alt="kanjoos: your AI agent, but stingy with tokens" width="100%">
 </p>
 
 <p align="center">
