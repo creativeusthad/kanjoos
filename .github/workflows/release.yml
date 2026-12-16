@@ -1,20 +1,28 @@
 name: release
 on:
-  push:
-    tags: ["v*"]
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Release tag to attach the skill files to
+        required: true
 permissions:
   contents: write
 jobs:
-  release:
+  package:
     runs-on: ubuntu-latest
+    env:
+      TAG: ${{ github.event.release.tag_name || inputs.tag }}
+      GH_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.release.tag_name || inputs.tag }}
       - name: Package the skill for Claude apps
         run: |
           mkdir -p dist
-          cd skills && zip -r ../dist/kanjoos.skill kanjoos -x '*/__pycache__/*'
-          cd .. && cp dist/kanjoos.skill dist/kanjoos.zip
-      - name: Publish release
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: gh release create "$GITHUB_REF_NAME" dist/kanjoos.skill dist/kanjoos.zip --title "kanjoos $GITHUB_REF_NAME" --notes-file CHANGELOG.md
+          (cd skills && zip -r ../dist/kanjoos.zip kanjoos -x '*/__pycache__/*')
+          cp dist/kanjoos.zip dist/kanjoos.skill
+      - name: Attach to the release
+        run: gh release upload "$TAG" dist/kanjoos.zip dist/kanjoos.skill --clobber
