@@ -76,6 +76,19 @@ def test_outline_markdown_ignores_code_fences(tmp_path):
     assert "L1" in out and "# Title" in out and "## Part two" in out and "not a heading" not in out
 
 
+def test_outline_markdown_long_doc_keeps_top_sections(tmp_path):
+    f = tmp_path / "big.md"
+    parts = []
+    for i in range(1, 51):
+        parts.append("## %d. Section %d\n" % (i, i))
+        for j in range(3):
+            parts.append("### Sub %d.%d\ntext\n" % (i, j))
+    f.write_text("# Handbook\n" + "".join(parts))
+    out = run("outline", str(f)).stdout
+    assert "## 50. Section 50" in out  # late top-level sections are not cut off
+    assert "deeper headings hidden" in out and "### Sub" not in out
+
+
 def test_outline_python(tmp_path):
     f = tmp_path / "m.py"
     f.write_text("import os\n\nclass Cart:\n    def total(self):\n        pass\n\nasync def fetch():\n    pass\n")

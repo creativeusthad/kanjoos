@@ -5,3 +5,4 @@ evals/results/
 server.log
 dist/
 .DS_Store
+handbook.md

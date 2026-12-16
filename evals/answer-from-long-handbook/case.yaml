@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: answer-from-long-handbook
+expected_outcome: |
+  Finds the annual-plan refund rule in a ~90 KB handbook: after the first 30 days, refund the unused
+  full months minus a 10% processing fee (current month not refunded), requested within 90 days.
+  Mentions the legacy rule only as a caveat. Ideally without reading the whole handbook.
+context:
+  scaffold_script: place-files.sh

@@ -252,6 +252,22 @@ def outline_text(path, text, limit=80, force_log=False):
                 hit = line.rstrip().rstrip("{").rstrip()
         if hit is not None:
             out.append("L{:<6} {}".format(no, hit[:160]))
+    if ext in MD_EXT and len(out) > limit:
+        # Too many headings: drop the deepest levels until the outline fits.
+        def level(entry):
+            m = re.match(r"L\d+\s+(#+)", entry)
+            return len(m.group(1)) if m else 1
+        deepest = max(level(e) for e in out)
+        kept = out
+        while len(kept) > limit and deepest > 1:
+            deepest -= 1
+            kept = [e for e in out if level(e) <= deepest]
+        if len(kept) < len(out):
+            hidden = len(out) - len(kept)
+            out = kept[:limit] + ["({} deeper headings hidden; grep for a word, or use --max)".format(hidden)]
+            if len(kept) > limit:
+                out.insert(limit, "... {} more".format(len(kept) - limit))
+            return out
     if not out:
         out.append("no structure found; first lines:")
         out.extend("L{:<6} {}".format(i + 1, l[:160]) for i, l in enumerate(lines[:5]))
