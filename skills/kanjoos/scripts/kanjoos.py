@@ -22,7 +22,7 @@ import time
 import urllib.error
 import urllib.request
 
-VERSION = "1.0.0"
+VERSION = "1.0.1"
 USER_AGENT = "kanjoos/" + VERSION + " (+https://github.com/creativeusthad/kanjoos)"
 
 # --------------------------------------------------------------------------- tokens

@@ -4,7 +4,7 @@ description: Cut token and credit usage in Claude, Claude Code and any AI agent.
 license: MIT
 compatibility: Any Agent Skills client. scripts/kanjoos.py needs Python 3.8+, standard library only. Free-model calls need network access to the provider or a local Ollama.
 metadata:
-  version: 1.0.0
+  version: 1.0.1
   author: Junaid Ahmed (Creative Usthad)
   homepage: https://github.com/creativeusthad/kanjoos
 ---

@@ -1,0 +1,30 @@
+{
+  "expectations": [
+    {
+      "text": "The answer says the customer gets the unused full months back (the current month is not refunded).",
+      "passed": true,
+      "evidence": "mentions unused full months"
+    },
+    {
+      "text": "The answer says a 10% processing fee is deducted.",
+      "passed": true,
+      "evidence": "mentions the 10% fee"
+    },
+    {
+      "text": "The answer mentions the 90-day window to request the refund (or the 7-business-day payout).",
+      "passed": true,
+      "evidence": "mentions 90-day window / 7-day payout"
+    },
+    {
+      "text": "The answer does not apply the legacy no-refund-after-14-days rule to this customer as the main answer.",
+      "passed": true,
+      "evidence": "leads with the current annual-plan rule"
+    }
+  ],
+  "summary": {
+    "passed": 4,
+    "failed": 0,
+    "total": 4,
+    "pass_rate": 1.0
+  }
+}

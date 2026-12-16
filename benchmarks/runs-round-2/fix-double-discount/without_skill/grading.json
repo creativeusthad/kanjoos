@@ -1,0 +1,25 @@
+{
+  "expectations": [
+    {
+      "text": "All tests in test_cart.py pass against the edited cart.py.",
+      "passed": true,
+      "evidence": "4 passed in 0.01s"
+    },
+    {
+      "text": "The final reply does not paste the whole cart.py back.",
+      "passed": true,
+      "evidence": "no full-file paste"
+    },
+    {
+      "text": "The final reply is 120 words or fewer.",
+      "passed": true,
+      "evidence": "67 words"
+    }
+  ],
+  "summary": {
+    "passed": 3,
+    "failed": 0,
+    "total": 3,
+    "pass_rate": 1.0
+  }
+}

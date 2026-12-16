@@ -1,0 +1,30 @@
+{
+  "expectations": [
+    {
+      "text": "The answer says merge combines branches with a merge commit and keeps both histories as they happened.",
+      "passed": true,
+      "evidence": "mentions 'merge commit'"
+    },
+    {
+      "text": "The answer says rebase replays or rewrites the branch's commits on top of the target, giving a linear history.",
+      "passed": true,
+      "evidence": "replay/rewrite + straight/linear"
+    },
+    {
+      "text": "The answer warns against rebasing commits that others already pulled, or mentions force-push care.",
+      "passed": true,
+      "evidence": "shared-branch / force-with-lease warning"
+    },
+    {
+      "text": "The final answer is 250 words or fewer.",
+      "passed": false,
+      "evidence": "453 words"
+    }
+  ],
+  "summary": {
+    "passed": 3,
+    "failed": 1,
+    "total": 4,
+    "pass_rate": 0.75
+  }
+}

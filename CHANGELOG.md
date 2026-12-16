@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.1 (2026-12-16)
+
+- `outline` keeps every top-level section of a long Markdown document visible and hides deeper headings instead of cutting off the end.
+- New benchmark case: answer a question from a 59 KB handbook.
+- Round 2 benchmark with cost estimates at Sonnet API rates: 36% fewer words, 22% less context, 30% faster, 8% cheaper across four tasks, 14/14 checks.
+
 ## 1.0.0 (2026-12-16)
 
 - First release: the kanjoos skill (read less, say less, act less, free-model offload, cheapest model, short sessions).

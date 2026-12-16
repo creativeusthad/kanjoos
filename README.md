@@ -26,14 +26,17 @@ It never trades away correctness, safety warnings or detail you asked for. Cheap
 
 ## Results
 
-Same three tasks, Claude Sonnet, with and without the skill (one run each; prompts and graders are in [`evals/`](evals)):
+Four tasks, Claude Sonnet 5.5, with and without the skill (one run each; prompts and graders in [`evals/`](evals)):
 
-| Task | Without kanjoos | With kanjoos | Change |
+| | Without kanjoos | With kanjoos | Change |
 |---|---|---|---|
-| "What's the difference between git merge and rebase?" | 385 words | 189 words | **−51%** |
-| Fix a double-discount bug (tests must pass) | 100-word reply | 70-word reply, diff only | **−30%** |
-| Find why a nightly job failed in a 3 MB, 40,000-line log | 455 words | 305 words, same root cause | **−33%** |
-| Correctness (10 graded checks) | 9/10 | 10/10 | |
+| Words in replies | 1,193 | 759 | **−36%** |
+| New material left in context | 23.0k tokens | 18.0k tokens | **−22%** |
+| Time | 75 s | 53 s | **−30%** |
+| Est. cost at API rates (what usage credits cost) | $0.337 | $0.309 | **−8%** |
+| Checks passed | 13/14 | 14/14 | |
+
+The biggest win was a 3 MB log (−36% cost). On a quick one-question task the skill can cost slightly more, because loading it is one extra step. It should pay off across a longer session, which we haven't measured yet. The full breakdown, the cost method and the earlier round are in [benchmarks/RESULTS.md](benchmarks/RESULTS.md).
 
 The helper script does the heavy lifting without a model:
 
@@ -42,8 +45,6 @@ The helper script does the heavy lifting without a model:
 | Reading that 3 MB log | ~750,000 tokens | ~250 tokens (`outline`) |
 | Skill cost when it loads | | ~1,200 tokens, once |
 | Skill cost on every turn (description only) | | ~110 tokens |
-
-Full numbers, including where it **didn't** help: [benchmarks/RESULTS.md](benchmarks/RESULTS.md).
 
 ## Install
 
@@ -133,7 +134,7 @@ Because every turn re-sends the conversation, a one-line question late in a long
 - **Free models need network access.** Sandboxed chat apps (including claude.ai's code environment by default) usually can't reach them, so that part is skipped there.
 - **Free tiers have tight request limits** and may log prompts. Keep private data on Ollama.
 - **Token counts in the script are estimates** (about 4 characters per token for English), good for decisions, not billing.
-- **The benchmark is small**: three tasks, one run each, one model. Treat the percentages as a direction, and send results from your own tasks.
+- **The benchmark is small**: four tasks, one run each, one model, and costs are estimated from context size and tool calls rather than read from a bill. Treat the percentages as a direction, and send results from your own tasks.
 
 ## Contributing
 
