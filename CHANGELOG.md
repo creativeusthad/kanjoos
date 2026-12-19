@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- README: demo GIF of `outline` on the 3 MB log, a quick start near the top, and results that lead with the big-file savings.
+- `tools/make_demo_gif.py` to rebuild the demo GIF.
+
 ## 1.0.1 (2026-12-16)
 
 - `outline` keeps every top-level section of a long Markdown document visible and hides deeper headings instead of cutting off the end.

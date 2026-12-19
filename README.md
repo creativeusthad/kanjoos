@@ -11,6 +11,27 @@
 
 **kanjoos** (Hindi/Urdu for *miser*) is an agent skill that makes Claude, Claude Code, Codex, Gemini CLI, Cursor, Copilot and other agents spend fewer tokens, so your usage limits and credits last longer.
 
+<p align="center">
+  <img src="assets/demo.gif" alt="kanjoos peek and outline on a 3 MB server log: 750,000 tokens down to the three distinct errors and the deploy that caused them" width="100%">
+</p>
+
+A 3 MB server log is about **750,000 tokens**. `kanjoos outline` hands your agent the part that matters in about **250**: the distinct errors, how often each one happened, and the deploy that came right before them.
+
+## Quick start
+
+```bash
+# Claude Code
+claude plugin marketplace add creativeusthad/kanjoos
+claude plugin install kanjoos@kanjoos
+
+# Codex, Gemini CLI, Cursor, Copilot and 40+ other agents
+npx skills add creativeusthad/kanjoos
+```
+
+Then say **"kanjoos audit"** to see what your agent loads on every turn. Claude apps, chat apps and the every-agent installer are under [Install](#install).
+
+## Why it works
+
 Most token savers only make the agent *talk* less. But in a long session the big cost is what the agent **reads**: every turn re-sends the whole conversation, including every file and tool result already in it. kanjoos works on the whole bill:
 
 | Lever | What the agent does |
@@ -26,7 +47,15 @@ It never trades away correctness, safety warnings or detail you asked for. Cheap
 
 ## Results
 
-Four tasks, Claude Sonnet 5.5, with and without the skill (one run each; prompts and graders in [`evals/`](evals)):
+The biggest savings come from big files. The helper script does the heavy lifting without a model:
+
+| | Raw | With kanjoos |
+|---|---|---|
+| Reading that 3 MB log | ~750,000 tokens | ~250 tokens (`outline`) |
+| Skill cost when it loads | | ~1,200 tokens, once |
+| Skill cost on every turn (description only) | | ~110 tokens |
+
+In a full agent run, four tasks, Claude Sonnet 5.5, with and without the skill (one run each; prompts and graders in [`evals/`](evals)):
 
 | | Without kanjoos | With kanjoos | Change |
 |---|---|---|---|
@@ -36,15 +65,7 @@ Four tasks, Claude Sonnet 5.5, with and without the skill (one run each; prompts
 | Est. cost at API rates (what usage credits cost) | $0.337 | $0.309 | **−8%** |
 | Checks passed | 13/14 | 14/14 | |
 
-The biggest win was a 3 MB log (−36% cost). On a quick one-question task the skill can cost slightly more, because loading it is one extra step. It should pay off across a longer session, which we haven't measured yet. The full breakdown, the cost method and the earlier round are in [benchmarks/RESULTS.md](benchmarks/RESULTS.md).
-
-The helper script does the heavy lifting without a model:
-
-| | Raw | With kanjoos |
-|---|---|---|
-| Reading that 3 MB log | ~750,000 tokens | ~250 tokens (`outline`) |
-| Skill cost when it loads | | ~1,200 tokens, once |
-| Skill cost on every turn (description only) | | ~110 tokens |
+In the agent benchmark, the biggest win was the same 3 MB log (−36% cost). On a quick one-question task the skill can cost slightly more, because loading it is one extra step. It should pay off across a longer session, which we haven't measured yet. The full breakdown, the cost method and the earlier round are in [benchmarks/RESULTS.md](benchmarks/RESULTS.md).
 
 ## Install
 
